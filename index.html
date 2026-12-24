@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machina Launcher | Android Minecraft Java Başlatıcı</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: radial-gradient(circle at top, #0d1b2a 0%, #050a11 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(16, 28, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 24px;
+            padding: 40px 25px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.12);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.15);
+            color: #00e5ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+        h1 {
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #ffffff, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            color: #b0c4de;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn-download {
+            display: inline-block;
+            background: linear-gradient(135deg, #00b4d8, #00e5ff);
+            color: #050a11;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 16px 36px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.7);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 35px;
+            text-align: left;
+        }
+        .feat-box {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .feat-box h3 { color: #00e5ff; font-size: 0.95rem; margin-bottom: 5px; }
+        .feat-box span { color: #8da2b5; font-size: 0.85rem; }
+        footer { margin-top: 25px; font-size: 0.85rem; color: #5c7080; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge">v1.0 • Android (ARM64)</div>
+        <h1>MACHINA LAUNCHER</h1>
+        <p>Android cihazlar için modern arayüzlü, yerleşik Modrinth ve CurseForge destekli yeni nesil Minecraft: Java Edition başlatıcısı.</p>
+        
+        <a href="https://github.com" class="btn-download">APK İNDİR (ÜCRETSİZ)</a>
+
+        <div class="features">
+            <div class="feat-box">
+                <h3>Modern Arayüz</h3>
+                <span>Siber mavi cam efektli, dokunmatik dostu özel tasarım.</span>
+            </div>
+            <div class="feat-box">
+                <h3>Yerleşik Mod Menü</h3>
+                <span>Modrinth & CurseForge üzerinden tek tıkla mod ve shader kurulumu.</span>
+            </div>
+            <div class="feat-box">
+                <h3>Yüksek Performans</h3>
+                <span>Fabric, Forge, Quilt ve OptiFine sürümleriyle tam uyum.</span>
+            </div>
+        </div>
+    </div>
+    <footer>© 2026 Machina Launcher • Açık Kaynak (GPL-3.0)</footer>
+</body>
+</html>
