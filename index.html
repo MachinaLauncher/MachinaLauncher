@@ -63,6 +63,8 @@
             border-radius: 14px;
             box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
             transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
         }
         .btn-download:hover {
             transform: translateY(-2px);
@@ -92,7 +94,7 @@
         <h1>MACHINA LAUNCHER</h1>
         <p>Android cihazlar için modern arayüzlü, yerleşik Modrinth ve CurseForge destekli yeni nesil Minecraft: Java Edition başlatıcısı.</p>
         
-        <a href="https://github.com" class="btn-download">APK İNDİR (ÜCRETSİZ)</a>
+        <button onclick="indir()" class="btn-download">APK İNDİR (ÜCRETSİZ)</button>
 
         <div class="features">
             <div class="feat-box">
@@ -110,5 +112,13 @@
         </div>
     </div>
     <footer>© 2026 Machina Launcher • Açık Kaynak (GPL-3.0)</footer>
+
+    <script>
+        function indir() {
+            const base = "https://github.com";
+            const path = "/MachinaLauncher/MachinaLauncher/releases/latest";
+            window.location.href = base + path;
+        }
+    </script>
 </body>
 </html>
