@@ -94,7 +94,7 @@
         <h1>MACHINA LAUNCHER</h1>
         <p>A next-generation Minecraft: Java Edition launcher for Android featuring a modern UI and built-in Modrinth & CurseForge support.</p>
         
-        <button onclick="indir()" id="dl-btn" class="btn-download">DOWNLOAD</button>
+        <a href="https://github.com" id="dl-btn" class="btn-download" download="MachinaLauncher.apk">DOWNLOAD</a>
 
         <div class="features">
             <div class="feat-box">
@@ -116,36 +116,29 @@
     <script>
         const user = "MachinaLauncher";
         const repo = "MachinaLauncher";
-        const apiUrl = ["https://", "api.", "github.", "com/repos/", user, "/", repo, "/releases/latest"].join("");
-        const fallbackUrl = ["https://", "github.", "com/", user, "/", repo, "/releases"].join("");
+        const apiUrl = `https://github.com{user}/${repo}/releases`;
+        const btn = document.getElementById("dl-btn");
 
         fetch(apiUrl)
             .then(res => res.json())
-            .then(data => {
-                if (data.tag_name) {
-                    document.getElementById("version-badge").innerText = data.tag_name + " • Android (ARM64)";
+            .then(releases => {
+                if (Array.isArray(releases) && releases.length > 0) {
+                    const latest = releases[0];
+                    if (latest.tag_name) {
+                        document.getElementById("version-badge").innerText = latest.tag_name + " • Android (ARM64)";
+                    }
+                    const apk = latest.assets && latest.assets.find(a => a.name.endsWith(".apk"));
+                    if (apk) {
+                        btn.href = apk.browser_download_url;
+                    }
                 }
             })
             .catch(() => {});
 
-        function indir() {
-            const btn = document.getElementById("dl-btn");
-            btn.innerText = "STARTING...";
-            fetch(apiUrl)
-                .then(res => res.json())
-                .then(data => {
-                    const apk = data.assets && data.assets.find(a => a.name.endsWith(".apk"));
-                    if (apk) {
-                        window.location.href = apk.browser_download_url;
-                    } else {
-                        window.location.href = fallbackUrl;
-                    }
-                    setTimeout(() => { btn.innerText = "DOWNLOAD"; }, 2000);
-                })
-                .catch(() => {
-                    window.location.href = fallbackUrl;
-                });
-        }
+        btn.addEventListener("click", () => {
+            btn.innerText = "DOWNLOADING...";
+            setTimeout(() => { btn.innerText = "DOWNLOAD"; }, 3000);
+        });
     </script>
 </body>
 </html>
