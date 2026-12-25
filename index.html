@@ -114,10 +114,12 @@
     <footer>© 2026 Machina Launcher • Open Source (GPL-3.0)</footer>
 
     <script>
-        const repo = "MachinaLauncher/MachinaLauncher";
-        const api = "https://github.com" + repo + "/releases/latest";
+        const user = "MachinaLauncher";
+        const repo = "MachinaLauncher";
+        const apiUrl = ["https://", "api.", "github.", "com/repos/", user, "/", repo, "/releases/latest"].join("");
+        const fallbackUrl = ["https://", "github.", "com/", user, "/", repo, "/releases"].join("");
 
-        fetch(api)
+        fetch(apiUrl)
             .then(res => res.json())
             .then(data => {
                 if (data.tag_name) {
@@ -129,19 +131,19 @@
         function indir() {
             const btn = document.getElementById("dl-btn");
             btn.innerText = "STARTING...";
-            fetch(api)
+            fetch(apiUrl)
                 .then(res => res.json())
                 .then(data => {
                     const apk = data.assets && data.assets.find(a => a.name.endsWith(".apk"));
                     if (apk) {
                         window.location.href = apk.browser_download_url;
                     } else {
-                        window.location.href = "https://github.com" + repo + "/releases";
+                        window.location.href = fallbackUrl;
                     }
                     setTimeout(() => { btn.innerText = "DOWNLOAD"; }, 2000);
                 })
                 .catch(() => {
-                    window.location.href = "https://github.com" + repo + "/releases";
+                    window.location.href = fallbackUrl;
                 });
         }
     </script>
