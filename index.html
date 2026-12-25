@@ -90,11 +90,11 @@
 </head>
 <body>
     <div class="card">
-        <div class="badge">v1.4.1.4 • Android (ARM64)</div>
+        <div class="badge" id="version-badge">v1.4.1.4 • Android (ARM64)</div>
         <h1>MACHINA LAUNCHER</h1>
         <p>A next-generation Minecraft: Java Edition launcher for Android featuring a modern UI and built-in Modrinth & CurseForge support.</p>
         
-        <button onclick="indir()" class="btn-download">DOWNLOAD</button>
+        <button onclick="indir()" id="dl-btn" class="btn-download">DOWNLOAD</button>
 
         <div class="features">
             <div class="feat-box">
@@ -114,10 +114,35 @@
     <footer>© 2026 Machina Launcher • Open Source (GPL-3.0)</footer>
 
     <script>
+        const repo = "MachinaLauncher/MachinaLauncher";
+        const api = "https://github.com" + repo + "/releases/latest";
+
+        fetch(api)
+            .then(res => res.json())
+            .then(data => {
+                if (data.tag_name) {
+                    document.getElementById("version-badge").innerText = data.tag_name + " • Android (ARM64)";
+                }
+            })
+            .catch(() => {});
+
         function indir() {
-            const base = "https://github.com";
-            const path = "/MachinaLauncher/MachinaLauncher/releases/download/v1/MachinaLauncher-Debug-1.4.1.4-arm64-v8a.apk";
-            window.location.href = base + path;
+            const btn = document.getElementById("dl-btn");
+            btn.innerText = "STARTING...";
+            fetch(api)
+                .then(res => res.json())
+                .then(data => {
+                    const apk = data.assets && data.assets.find(a => a.name.endsWith(".apk"));
+                    if (apk) {
+                        window.location.href = apk.browser_download_url;
+                    } else {
+                        window.location.href = "https://github.com" + repo + "/releases";
+                    }
+                    setTimeout(() => { btn.innerText = "DOWNLOAD"; }, 2000);
+                })
+                .catch(() => {
+                    window.location.href = "https://github.com" + repo + "/releases";
+                });
         }
     </script>
 </body>
