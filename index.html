@@ -94,7 +94,7 @@
         <h1>MACHINA LAUNCHER</h1>
         <p>A next-generation Minecraft: Java Edition launcher for Android featuring a modern UI and built-in Modrinth & CurseForge support.</p>
         
-        <a href="https://github.com" id="dl-btn" class="btn-download" download="MachinaLauncher.apk">DOWNLOAD</a>
+        <a href="#download" id="dl-btn" class="btn-download" download="MachinaLauncher.apk">DOWNLOAD</a>
 
         <div class="features">
             <div class="feat-box">
@@ -115,9 +115,12 @@
 
     <script>
         const user = "MachinaLauncher";
-        const repo = "MachinaLauncher";
-        const apiUrl = `https://github.com{user}/${repo}/releases`;
+        const repo = "MachinaLauncher.github.io"; 
+        
+        const host = ["api", "github", "com"].join(".");
+        const apiUrl = "https://" + host + "/repos/" + user + "/" + repo + "/releases";
         const btn = document.getElementById("dl-btn");
+        let apkReady = false;
 
         fetch(apiUrl)
             .then(res => res.json())
@@ -130,12 +133,18 @@
                     const apk = latest.assets && latest.assets.find(a => a.name.endsWith(".apk"));
                     if (apk) {
                         btn.href = apk.browser_download_url;
+                        apkReady = true;
                     }
                 }
             })
             .catch(() => {});
 
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+            if (!apkReady) {
+                e.preventDefault();
+                alert("APK dosyası henüz bulunamadı. GitHub Releases kısmına yüklediğinden ve kodun içindeki repo adının doğru olduğundan emin ol.");
+                return;
+            }
             btn.innerText = "DOWNLOADING...";
             setTimeout(() => { btn.innerText = "DOWNLOAD"; }, 3000);
         });
